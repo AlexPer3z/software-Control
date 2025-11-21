@@ -1,20 +1,29 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import React, { useState, useEffect } from "react";
+import LoginScreen from "./screens/LoginScreen";
+import DashboardScreen from "./screens/dashboard";
 
 export default function App() {
-  return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+  const [loggedIn, setLoggedIn] = useState(false);
+
+  // Mantener sesión en localStorage
+  useEffect(() => {
+    const session = localStorage.getItem("loggedIn");
+    if (session === "true") setLoggedIn(true);
+  }, []);
+
+  function handleLogin() {
+    setLoggedIn(true);
+    localStorage.setItem("loggedIn", "true");
+  }
+
+  function handleLogout() {
+    setLoggedIn(false);
+    localStorage.removeItem("loggedIn");
+  }
+
+  return loggedIn ? (
+    <DashboardScreen onLogout={handleLogout} />
+  ) : (
+    <LoginScreen onLogin={handleLogin} />
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
